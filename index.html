@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darček pre teba</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#123b32;color:#fdf6e9;font:18px/1.6 Georgia,serif;overflow:hidden}
+main{padding:24px;max-width:32rem;position:relative}
+h1{font-size:clamp(2.2rem,9vw,3.5rem);line-height:1.1;margin:0 0 .4em;font-weight:400}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+#box{display:block;margin:1.5rem auto;width:150px;height:130px;position:relative;padding:0}
+.base,.lid{position:absolute;background:#b3263a;left:10px;right:10px;bottom:0;height:85px}
+.lid{left:0;right:0;bottom:85px;height:28px;background:#cf3048;transition:transform .7s}
+.base::after,.lid::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 10px);width:20px;background:#f2c14e}
+.open .lid{transform:translate(30px,-45px) rotate(25deg)}
+#msg{min-height:5em}
+.flake{position:fixed;top:-20px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}.lid{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Veselé Vianoce</h1>
+  <p>Zapni si zvuk a ťukni na darček.</p>
+  <button id="box" aria-label="Otvoriť darček"><span class="base"></span><span class="lid"></span></button>
+  <p id="msg">Mila kajuska za vsetko co si pre mna doteraz spravila ti davam darcek zlaticko</p>
+  <p id="video" hidden><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" style="color:#f2c14e">Pusti si pesničku</a></p>
+</main>
+<script>
+const box = document.getElementById('box');
+box.onclick = () => {
+  box.classList.add('open');
+  if (!document.getElementById('video').hidden) return;
+  document.getElementById('video').hidden = false;
+  setTimeout(() => location.href = document.querySelector('#video a').href, 1000);
+  for (let i=0;i<50;i++){
+    const s = document.createElement('span');
+    s.className='flake'; s.textContent='❄';
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=3+Math.random()*4+'s';
+    s.style.animationDelay=Math.random()*2+'s';
+    s.onanimationend=()=>s.remove();
+    document.body.append(s);
+  }
+};
+</script>
+</body>
+</html>
